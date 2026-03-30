@@ -1,0 +1,89 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  name      String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  snippets  Snippet[]
+  runs      Run[]
+}
+
+model Language {
+  id             String    @id @default(cuid())
+  name           String
+  key            String    @unique
+  fileName       String
+  compileCommand String?
+  runCommand     String
+  dockerImage    String
+  template       String    @db.Text
+  version        String?
+  isActive       Boolean   @default(true)
+  sortOrder      Int       @default(0)
+  createdAt      DateTime  @default(now())
+  snippets       Snippet[]
+  runs           Run[]
+}
+
+model Snippet {
+  id          String    @id @default(cuid())
+  title       String    @default("Untitled")
+  code        String    @db.Text
+  languageKey String
+  language    Language  @relation(fields: [languageKey], references: [key])
+  stdin       String?   @db.Text
+  isPublic    Boolean   @default(false)
+  shareSlug   String?   @unique
+  isPinned    Boolean   @default(false)
+  userId      String?
+  user        User?     @relation(fields: [userId], references: [id], onDelete: SetNull)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  runs        Run[]
+  @@index([userId])
+  @@index([shareSlug])
+}
+
+model Run {
+  id            String    @id @default(cuid())
+  code          String    @db.Text
+  languageKey   String
+  language      Language  @relation(fields: [languageKey], references: [key])
+  stdin         String?   @db.Text
+  stdout        String?   @db.Text
+  stderr        String?   @db.Text
+  compileOutput String?   @db.Text
+  status        RunStatus @default(QUEUED)
+  runtimeMs     Int?
+  memoryKb      Int?
+  exitCode      Int?
+  jobId         String?   @unique
+  userId        String?
+  user          User?     @relation(fields: [userId], references: [id], onDelete: SetNull)
+  snippetId     String?
+  snippet       Snippet?  @relation(fields: [snippetId], references: [id], onDelete: SetNull)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  @@index([userId])
+  @@index([status])
+}
+
+enum RunStatus {
+  QUEUED
+  RUNNING
+  COMPLETED
+  COMPILE_ERROR
+  RUNTIME_ERROR
+  TIMEOUT
+  FAILED
+}

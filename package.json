@@ -1,0 +1,18 @@
+{
+  "name": "codeforge",
+  "private": true,
+  "scripts": {
+    "setup": "npm --prefix server install && npm --prefix worker install && npm --prefix client install",
+    "infra:up": "node scripts/infra-up.mjs",
+    "bootstrap": "npm run infra:up && npm run db:push && npm run db:seed",
+    "dev:server": "npm --prefix server run dev",
+    "dev:worker": "npm --prefix worker run dev",
+    "dev:client": "npm --prefix client run dev",
+    "dev:all": "concurrently -n server,worker,client -c cyan,magenta,green \"npm run dev:server\" \"npm run dev:worker\" \"npm run dev:client\"",
+    "db:push": "npm --prefix server run db:push",
+    "db:seed": "npm --prefix server run db:seed"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}

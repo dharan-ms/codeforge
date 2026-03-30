@@ -1,0 +1,38 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: #0d1117; }
+  ::-webkit-scrollbar-thumb { background: #30363d; border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: #484f58; }
+  ::selection { background: #1f6feb; color: #e6edf3; }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-4 py-2 bg-accent text-surface-900 font-semibold rounded-md text-sm
+           hover:bg-accent-hover active:scale-95 transition-all duration-100 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 px-3 py-2 text-surface-300 rounded-md text-sm
+           hover:bg-surface-700 hover:text-surface-100 transition-colors disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-danger {
+    @apply inline-flex items-center gap-2 px-3 py-2 text-accent-red rounded-md text-sm
+           hover:bg-surface-700 transition-colors;
+  }
+  .input {
+    @apply w-full bg-surface-800 border border-surface-600 text-surface-100 rounded-md px-3 py-2 text-sm
+           focus:outline-none focus:ring-1 focus:ring-accent focus:border-accent
+           placeholder:text-surface-400 transition-colors;
+  }
+  .panel {
+    @apply bg-surface-800 border border-surface-700 rounded-lg;
+  }
+  .status-badge {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-mono font-medium;
+  }
+}
